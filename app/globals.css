@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colours */
+  --color-linen:           #f6f5e8;
+  --color-stone:           #d9cfc7;
+  --color-warm-grey:       #bab2a7;
+  --color-soft-aqua:       #b7d5dd;
+  --color-clay:            #ae7d5e;
+  --color-soft-charcoal:   #556262;
+  --color-ink-blue:        #0c2c55;
+  --color-deep-turquoise:  #084d60;
+
+  /* Typography */
+  --font-serif: "Lora", "Georgia", serif;
+  --font-sans:  "DM Sans", "system-ui", sans-serif;
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-linen);
+  color: var(--color-soft-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Lora", Georgia, serif;
+  color: var(--color-ink-blue);
+  line-height: 1.25;
+}
+
+p {
+  line-height: 1.8;
+}
+
+::selection {
+  background-color: var(--color-soft-aqua);
+  color: var(--color-ink-blue);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-linen); }
+::-webkit-scrollbar-thumb { background: var(--color-stone); border-radius: 3px; }
+
+:focus-visible {
+  outline: 2px solid var(--color-deep-turquoise);
+  outline-offset: 3px;
+}
+
+/* Nav underline hover */
+.nav-link {
+  position: relative;
+  display: inline-block;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-clay);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Hide scrollbar for filter tabs */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
